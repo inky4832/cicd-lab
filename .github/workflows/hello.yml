@@ -10,12 +10,18 @@ permissions:
   contents: read
 
 jobs:
-  greet:
+  check:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
-      - name: List files
+      - name: Simulate failure
         run: |
-          echo "Hello from GitHub Actions!"
-          ls -la
+          echo "Something went wrong"
+          exit 1
+  report:
+    needs: check
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Print summary
+        run: echo "All checks passed!"
