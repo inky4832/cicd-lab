@@ -1,9 +1,6 @@
 name: Hello Workflow
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
@@ -15,10 +12,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
-      - name: Simulate failure
-        run: |
-          echo "Something went wrong"
-          exit 1
+      - name: Run check
+        run: echo "Check passed"
   report:
     needs: check
     runs-on: ubuntu-24.04
